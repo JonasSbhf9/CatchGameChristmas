@@ -68,3 +68,7 @@ function moveItem(item) {
 }
 
 const spawner = setInterval(spawnItem, 1000);
+
+document.addEventListener("touchmove", (event) => {
+    event.preventDefault();
+}, { passive: false });

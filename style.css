@@ -5,7 +5,8 @@ html, body {
 }
 
 body {
-    margin: 0;
+    position: fixed;
+    inset: 0;
     display: flex;
     justify-content: center;
     background: #222;
