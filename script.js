@@ -39,6 +39,9 @@ function spawnItem() {
 
     const item = document.createElement("div");
     item.classList.add("item");
+    if (Math.random() < 0.25) {
+        item.classList.add("verbrannt");
+    }
     item.style.left = Math.random() * (game.offsetWidth - 50) + "px";
     item.style.top = "-50px";
     game.appendChild(item);
@@ -70,8 +73,16 @@ function moveItem(item) {
         ) {
             item.remove();
             clearInterval(interval);
-            score++;
-            document.getElementById("score").innerHTML = score;
+            if (item.classList.contains("verbrannt")) {
+                if (lives > 0) {
+                    lives--;
+                    document.getElementById("lives").textContent = lives;
+                    if (lives === 0) clearInterval(spawner);
+                }
+            } else {
+                score++;
+                document.getElementById("score").textContent = score;
+            }
             return;
         }
 
@@ -79,7 +90,7 @@ function moveItem(item) {
         if (y > game.offsetHeight) {
             item.remove();
             clearInterval(interval);
-            if (lives > 0) {
+            if (lives > 0 && !item.classList.contains("verbrannt")) {
                 lives--;
                 document.getElementById("lives").textContent = lives;
                 if (lives === 0) clearInterval(spawner);

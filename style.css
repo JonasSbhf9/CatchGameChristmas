@@ -57,3 +57,7 @@ body {
     padding: 5%;
     border: gold 3px solid;
 }
+
+.item.verbrannt {
+    background-image: url("img/verbrannt.png");
+}
