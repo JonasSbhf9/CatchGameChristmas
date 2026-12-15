@@ -2,6 +2,8 @@ const game = document.getElementById("game");
 const player = document.getElementById("player");
 
 let playerX = window.innerWidth / 2;
+let score = 0;
+let lives = 3;
 
 game.addEventListener("touchmove", (event) => {
     // Position der Berührung (des Fingers)
@@ -38,6 +40,7 @@ function moveItem(item) {
         const itemRect = item.getBoundingClientRect();
         const playerRect = player.getBoundingClientRect();
 
+        // Keks gefangen
         if (
             itemRect.left < playerRect.right &&
             itemRect.right > playerRect.left &&
@@ -46,13 +49,22 @@ function moveItem(item) {
         ) {
             item.remove();
             clearInterval(interval);
+            score++;
+            document.getElementById("score").innerHTML = score;
+            return;
         }
 
+        // Keks verpasst
         if (y > game.offsetHeight) {
             item.remove();
             clearInterval(interval);
+            if (lives > 0) {
+                lives--;
+                document.getElementById("lives").textContent = lives;
+                if (lives === 0) clearInterval(spawner);
+            }
         }
     }, 20);
 }
 
-setInterval(spawnItem, 1000);
+const spawner = setInterval(spawnItem, 1000);
