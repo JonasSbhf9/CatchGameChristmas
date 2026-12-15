@@ -1,3 +1,9 @@
+html, body {
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
 body {
     margin: 0;
     display: flex;
@@ -12,6 +18,8 @@ body {
     max-width: 500px;
     height: 100vh;
     overflow: hidden;
+    height: 100dvh; /* passt trotz Adressleiste am Handy */
+    touch-action: none; /* Wischen scrollt nicht */
 }
 
 #player {
