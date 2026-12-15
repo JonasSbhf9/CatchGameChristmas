@@ -21,7 +21,22 @@ game.addEventListener("touchmove", (event) => {
     player.style.left = x + "px";
 });
 
+let tempo = 1000;
+
 function spawnItem() {
+    let neuesTempo = 1000;
+    if (score >= 20) {
+        neuesTempo = 500;
+    } else if (score >= 10) {
+        neuesTempo = 750;
+    }
+
+    if (neuesTempo !== tempo) {
+        tempo = neuesTempo;
+        clearInterval(spawner);
+        spawner = setInterval(spawnItem, tempo);
+    }
+
     const item = document.createElement("div");
     item.classList.add("item");
     item.style.left = Math.random() * (game.offsetWidth - 50) + "px";
@@ -34,7 +49,13 @@ function moveItem(item) {
     let y = -50;
 
     const interval = setInterval(() => {
-        y += 5;
+        if (score >= 20) {
+            y += 9;
+        } else if (score >= 10) {
+            y += 7;
+        } else {
+            y += 5;
+        }
         item.style.top = y + "px";
 
         const itemRect = item.getBoundingClientRect();
@@ -67,7 +88,7 @@ function moveItem(item) {
     }, 20);
 }
 
-const spawner = setInterval(spawnItem, 1000);
+let spawner = setInterval(spawnItem, 1000);
 
 document.addEventListener("touchmove", (event) => {
     event.preventDefault();
