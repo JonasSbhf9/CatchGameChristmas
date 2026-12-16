@@ -1,5 +1,6 @@
 const game = document.getElementById("game");
 const player = document.getElementById("player");
+const scoreId = document.getElementById("score");
 
 let playerX = window.innerWidth / 2;
 let score = 0;
@@ -41,6 +42,8 @@ function spawnItem() {
     item.classList.add("item");
     if (Math.random() < 0.25) {
         item.classList.add("verbrannt");
+    } else if (Math.random() < 0.35) {
+        item.classList.add("gold");
     }
     item.style.left = Math.random() * (game.offsetWidth - 50) + "px";
     item.style.top = "-50px";
@@ -76,12 +79,15 @@ function moveItem(item) {
             if (item.classList.contains("verbrannt")) {
                 if (lives > 0) {
                     lives--;
-                    document.getElementById("lives").textContent = lives;
+                    scoreId.textContent = lives;
                     if (lives === 0) clearInterval(spawner);
                 }
+            } else if (item.classList.contains("gold")) {
+                score += 3;
+                scoreId.textContent = score;
             } else {
                 score++;
-                document.getElementById("score").textContent = score;
+                scoreId.textContent = score;
             }
             return;
         }

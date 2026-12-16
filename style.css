@@ -61,3 +61,7 @@ body {
 .item.verbrannt {
     background-image: url("img/verbrannt.png");
 }
+
+.item.gold {
+    background-image: url("img/gold.png");
+}
