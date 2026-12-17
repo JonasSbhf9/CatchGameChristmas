@@ -1,24 +1,33 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fangspiel</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <title>Keksteller</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="script.js?v=4" defer></script>
 </head>
-
 <body>
     <div id="game">
-
         <div id="hud">
             <div class="hudBox">🍪 <span id="score">0</span></div>
+            <button id="musikBtn">🔊</button>
             <div class="hudBox">❤️ <span id="lives">3</span></div>
         </div>
-
+        <div id="ofen"></div>
         <div id="player"></div>
+
+        <div id="start" class="screen">
+            <h1>Keksteller</h1>
+            <p>Fang die Kekse mit deinem Finger!<br>Gold: +3 Punkte<br>Verbrannt: ausweichen!<br>Verpasste Kekse kosten ein Leben.</p>
+            <button id="startBtn">Start</button>
+        </div>
+        <div id="ende" class="screen versteckt">
+            <h1>Game Over</h1>
+            <p>Deine Punkte: <span id="endScore">0</span></p>
+            <button id="neuBtn">Neustart</button>
+        </div>
     </div>
 </body>
-
 </html>

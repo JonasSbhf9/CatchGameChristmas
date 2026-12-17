@@ -13,11 +13,11 @@ body {
 }
 
 #game {
-    background: url(./img/hintergrund.png) center / contain no-repeat;
+    background: url(img/hintergrund.png) center bottom / cover no-repeat;
     position: relative;
+    font-family: "Mountains of Christmas", cursive;
     width: 100vw;
     max-width: 500px;
-    height: 100vh;
     overflow: hidden;
     height: 100dvh; /* passt trotz Adressleiste am Handy */
     touch-action: none; /* Wischen scrollt nicht */
@@ -46,10 +46,11 @@ body {
     right: 15px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 1.5rem;
     font-weight: bolder;
     color: aliceblue;
-    z-index: 1;
+    z-index: 3;
 }
 
 .hudBox {
@@ -64,4 +65,51 @@ body {
 
 .item.gold {
     background-image: url("img/gold.png");
+}
+
+#ofen {
+    position: absolute;
+    top: 65px;
+    width: 90px;
+    height: 80px;
+    left: calc(50% - 45px);
+    background: url("img/ofen.png") center / contain no-repeat;
+    transition: left 0.2s;
+    z-index: 2;
+}
+
+button {
+    font: bold 1.6rem "Mountains of Christmas", cursive;
+    background: #b51f2e;
+    color: white;
+    border: gold 3px solid;
+    border-radius: 15px;
+    padding: 10px 20px;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 1.5rem;
+    z-index: 5;
+}
+
+.versteckt { 
+    display: none; 
+}
+
+/* Teller hüpft beim Fangen */
+#player.pop { 
+    animation: pop 0.2s; 
+}
+
+@keyframes pop {
+    50% { scale: 1.25; }
 }
